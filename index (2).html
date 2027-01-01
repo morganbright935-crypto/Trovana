@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c0f5e">
+<title>Trovana - Buy. Sell. Rediscover.</title>
+<meta name="description" content="Buy and sell pre-owned shoes and clothes with students around you.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Trovana">
+<meta property="og:title" content="Trovana - Buy. Sell. Rediscover.">
+<meta property="og:description" content="Buy and sell pre-owned shoes and clothes with students around you.">
+<meta property="og:image" content="https://morganbright935-crypto.github.io/Trovana/share.png">
+<style>
+:root{--p:#4416e0;--pd:#1c0f5e;--bg:#f7f6fd;--ink:#0d0b26;--muted:#66637f;--line:#e3e0f3;--soft:#ece9fd;--red:#d11a3a;--green:#128a4a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Roboto,sans-serif;background:var(--pd);color:var(--ink);-webkit-tap-highlight-color:transparent}
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg);position:relative;padding-bottom:84px}
+#app.nonav{padding-bottom:16px}
+a{color:var(--p);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:disabled{opacity:.55;cursor:default}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px;position:sticky;top:0;background:var(--bg);z-index:5}
+header h1{font-size:20px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;flex:1}
+.logo b{color:var(--p)}
+.pad{padding:0 16px 16px}
+.btn{display:block;width:100%;text-align:center;background:var(--p);color:#fff;font-weight:700;padding:14px;border-radius:14px;border:2px solid var(--p)}
+.btn.alt{background:#fff;color:var(--p);border-color:var(--line)}
+.btn.danger{background:#fff;color:var(--red);border-color:var(--line)}
+.btn.small{width:auto;padding:8px 14px;font-size:14px;border-radius:10px}
+.row{display:flex;gap:10px;align-items:center}
+.row>.btn{flex:1}
+.stack>*+*{margin-top:10px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+.welcome{min-height:100vh;min-height:100dvh;background:linear-gradient(165deg,#1c0f5e 40%,#4416e0);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px;gap:14px}
+.welcome h1{font-size:52px}.welcome h1 b{color:#a78bfa}
+.welcome .btn{background:#fff;color:var(--p);border-color:#fff}
+.welcome a{color:#fff;font-weight:700}
+.banner{background:linear-gradient(120deg,#1c0f5e,#4416e0);color:#fff;border-radius:18px;padding:20px;margin-bottom:12px}
+.banner h2{font-size:22px;margin-bottom:4px}.banner p{font-size:13px;opacity:.9;margin-bottom:12px}
+.banner a{display:inline-block;background:#fff;color:var(--p);padding:9px 16px;border-radius:10px;font-weight:700}
+.search{display:flex;gap:8px;margin-bottom:10px}
+.search button{background:var(--p);color:#fff;border-radius:12px;padding:0 14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.chips a{padding:8px 16px;border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);white-space:nowrap;font-size:14px}
+.chips a.on{background:var(--p);border-color:var(--p);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink);position:relative}
+.ph{width:100%;aspect-ratio:1;object-fit:cover;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--p)}
+.card div.t{padding:8px 10px;font-size:13px}
+.card strong{display:block;font-size:16px}
+.muted{color:var(--muted);font-size:13px}
+.tag{position:absolute;top:8px;left:8px;background:var(--pd);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;text-transform:uppercase}
+h3{margin:12px 0 8px;font-size:17px}
+.empty{text-align:center;padding:48px 24px;color:var(--muted)}
+.empty .btn{margin-top:16px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav a{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--muted);min-width:56px}
+nav a.on{color:var(--p);font-weight:700}
+nav a.add{background:var(--p);color:#fff;width:48px;height:48px;min-width:48px;border-radius:50%;justify-content:center}
+.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;border-radius:16px}
+.gallery>*{flex:0 0 100%;scroll-snap-align:start;border-radius:16px}
+.price{color:var(--p);font-size:26px;font-weight:800;margin:4px 0 10px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.facts div{background:var(--soft);border-radius:12px;padding:10px;text-align:center;font-size:13px}
+.facts b{display:block}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.item{display:flex;gap:12px;align-items:center;color:var(--ink)}
+.item .ph{width:64px;border-radius:10px;flex:none}
+.item>div:not(.avatar):not(.num){flex:1;min-width:0;overflow-wrap:anywhere}
+.item p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--soft);color:var(--p);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
+.tick{color:var(--p);font-size:13px;font-weight:700}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.thumbs div{position:relative;width:72px;height:72px}
+.thumbs img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.thumbs button{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;width:24px;height:24px;border-radius:50%}
+.upload{display:block;border:2px dashed #b9b0ee;background:var(--soft);border-radius:14px;padding:22px;text-align:center;font-weight:700;color:var(--p)}
+.msgs{padding:0 16px 90px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:80%;padding:10px 14px;border-radius:14px;background:#e9e7f3;align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--p);color:#fff}
+.msg small{display:block;font-size:10px;opacity:.7;text-align:right}
+.composer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.composer button{background:var(--p);color:#fff;border-radius:50%;width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center}
+.pay{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.pay input{width:auto}
+.step{display:flex;gap:12px;padding:10px 0}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:13px}
+.step.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:14px 0}
+.stats b{display:block;font-size:20px}
+.menu a,.menu button{display:flex;justify-content:space-between;width:100%;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-align:left}
+dialog{border:0;border-radius:18px;padding:20px;width:min(92vw,420px);margin:auto}
+dialog::backdrop{background:rgba(13,11,38,.55)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;max-width:90vw;z-index:50;display:none;text-align:center}
+.bell{position:relative;display:flex}
+.count{position:absolute;top:-6px;right:-8px;background:var(--red);color:#fff;border-radius:10px;font-size:11px;font-weight:700;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+img.avatar{object-fit:cover}
+.unread{border-color:var(--p);background:var(--soft)}
+.stars{display:flex;gap:4px}.stars button{font-size:34px;color:#c9c5e0;padding:0 2px}.stars button.on{color:#f5a300}
+.gold{color:#b87700;font-weight:700}
+.land{background:var(--bg)}
+.hero{background:radial-gradient(circle at 85% 5%,#7c4dff 0,transparent 45%),linear-gradient(165deg,#12083f,#2a12a0 60%,#4416e0);color:#fff;padding:20px 20px 44px;border-radius:0 0 34px 34px;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top .logo b{color:#b9a4ff}.top a{color:#fff;border:1px solid #ffffff55;border-radius:20px;padding:7px 16px;font-size:14px}
+.hero h1{font-size:40px;line-height:1.08;margin:34px 0 12px;letter-spacing:-1px}.hero h1 em{font-style:normal;color:#b9a4ff}
+.hero>p{opacity:.85;line-height:1.5;margin-bottom:20px}
+.hero .btn{background:#fff;color:var(--p);border-color:#fff}
+.hero .btn.alt{background:transparent;color:#fff;border-color:#ffffff66}
+.art{display:flex;justify-content:center;margin-top:30px}
+.tile{width:34%;background:#fff;color:var(--ink);border-radius:18px;padding:10px;text-align:center;font-size:12px;font-weight:700;box-shadow:0 18px 40px #0006}
+.tile span{display:flex;height:80px;align-items:center;justify-content:center;font-size:46px;background:var(--soft);border-radius:12px;margin-bottom:8px}
+.tile:nth-child(1){transform:rotate(-8deg) translateY(14px)}.tile:nth-child(3){transform:rotate(8deg) translateY(14px)}.tile:nth-child(2){z-index:1}
+.sec{padding:30px 20px 0}.sec h2{font-size:24px;margin-bottom:14px;letter-spacing:-.5px}
+.item>.num{flex:none}.num{width:38px;height:38px;border-radius:12px;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}details p{margin-top:8px;color:var(--muted);line-height:1.5}
+.legal h3{margin-top:18px}.legal p{line-height:1.6;margin-bottom:8px}
+.peek{position:relative}.peek button{position:absolute;right:8px;top:8px;padding:6px 8px;color:var(--p);font-weight:700;font-size:13px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.filters select,.filters input{padding:10px;font-size:14px}
+.google{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px}
+.google b{color:#4285f4;font-size:20px}
+.hero .mark{display:block;margin:28px auto -14px;filter:drop-shadow(0 12px 30px #7c4dff99)}
+</style>
+</head>
+<body>
+<div id="app"><div class="empty">Loading Trovana...</div></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+// These two values are public by design. Row Level Security protects the data.
+const SUPABASE_URL = "https://jyaegqrywcdimjaqgdcc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_fkBw5CgiLygDipRtvuHorA_D6MIlcR8";
+
+const app = document.getElementById("app");
+const dlg = document.getElementById("dlg");
+const BUCKET = "listing-photos";
+const CONDITIONS = { new: "New", like_new: "Like new", good: "Good", fair: "Fair" };
+const SIZES = {
+  shoes: ["36","37","38","39","40","41","42","43","44","45","46","47"],
+  clothes: ["XS","S","M","L","XL","XXL","28","30","32","34","36","38","40","Free size"]
+};
+// Add a public support email between the quotes to show a contact button
+const SUPPORT_EMAIL = "";
+const LIST_COLS = "*, seller:profiles!listings_seller_id_fkey(id,full_name,campus,is_verified,avatar_url)";
+
+let googleOn = false, filters = { size: "", condition: "", max: "" }, db, user = null, profile = null, channel = null, noteChannel = null, token = 0, unread = 0, sortBy = "new", installEvent = null, recovering = false;
+
+/* ---------- helpers ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const naira = n => "₦" + Number(n).toLocaleString("en-NG");
+const when = d => new Date(d).toLocaleString("en-NG", { day:"numeric", month:"short", hour:"numeric", minute:"2-digit" });
+const photo = path => db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+const go = h => { if (location.hash === h) route(); else location.hash = h; };
+
+const ICONS = {
+  home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-12 7l-6 2 2-5a8 8 0 1 1 16-4z"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  more:'<path d="M12 5h.01M12 12h.01M12 19h.01"/>',
+  send:'<path d="M3 11l18-8-8 18-2-8z"/>',
+  bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
+  hanger:'<path d="M9 6a3 3 0 1 1 4 3c-1 .4-1 1-1 2l9 6v2H3v-2l9-6"/>'
+};
+const icon = (n, size) => `<svg class="i" viewBox="0 0 24 24" ${size ? `style="width:${size}px;height:${size}px"` : ""} aria-hidden="true">${ICONS[n]}</svg>`;
+
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.style.display = "none", 4000);
+}
+function friendly(error) {
+  const m = error?.message || String(error);
+  if (/does not exist|schema cache/i.test(m)) return "Database not set up. Run comotam_setup.sql in Supabase.";
+  if (/fetch|network/i.test(m)) return "No connection. Check your internet and try again.";
+  return m;
+}
+const cartKey = () => "trovana_cart_" + (user?.id || "guest");
+const cartIds = () => { try { return JSON.parse(localStorage.getItem(cartKey())) || []; } catch { return []; } };
+const setCart = ids => { try { localStorage.setItem(cartKey(), JSON.stringify(ids)); } catch {} };
+// Runs a Supabase query and throws on error
+async function q(query) {
+  const { data, error } = await query;
+  if (error) throw error;
+  return data;
+}
+// Disables a button while its work runs, so double taps do nothing
+async function busy(btn, fn) {
+  if (btn) { if (btn.disabled) return; btn.disabled = true; }
+  try { await fn(); }
+  catch (e) { toast(friendly(e)); }
+  finally { if (btn) btn.disabled = false; }
+}
+const on = (sel, ev, fn) => { const el = document.querySelector(sel); if (el) el.addEventListener(ev, fn); };
+
+function bar(title, right = "", back = true) {
+  return `<header>${back ? `<button data-back aria-label="Back">${icon("back")}</button>` : ""}<h1>${esc(title)}</h1>${right}</header>`;
+}
+function page(html, tab) {
+  app.className = tab ? "" : "nonav";
+  const t = (h, n, label) => `<a href="${h}" class="${tab === n ? "on" : ""}">${icon(n === "explore" ? "search" : n)}${label}</a>`;
+  app.innerHTML = html + (tab ? `<nav>${t("#/home","home","Home")}${t("#/explore","explore","Explore")}
+    <a class="add" href="#/sell" aria-label="List an item">${icon("plus")}</a>
+    ${t("#/chats","chat","Chats")}${t("#/profile","user","Profile")}</nav>` : "");
+}
+const empty = (text, href, label) => `<div class="empty"><p>${esc(text)}</p>${href ? `<a class="btn" href="${href}">${esc(label)}</a>` : ""}</div>`;
+const thumb = l => l?.image_paths?.[0]
+  ? `<img class="ph" src="${esc(photo(l.image_paths[0]))}" alt="${esc(l.title)}" loading="lazy">`
+  : `<div class="ph">${icon("hanger", 32)}</div>`;
+const card = l => `<a class="card" href="#/item/${l.id}">${thumb(l)}
+  ${l.status !== "available" ? `<span class="tag">${esc(l.status)}</span>` : ""}
+  <div class="t"><strong>${naira(l.price)}</strong>${esc(l.title)}<br><span class="muted">Size ${esc(l.size)} · ${esc(l.location)}</span></div></a>`;
+const grid = list => `<div class="grid">${list.map(card).join("")}</div>`;
+const baseUrl = () => location.origin + location.pathname;
+const face = (p, style = "") => p?.avatar_url
+  ? `<img class="avatar" style="${style}" src="${esc(photo(p.avatar_url))}" alt="">`
+  : `<div class="avatar" style="${style}">${esc((p?.full_name || "U")[0].toUpperCase())}</div>`;
+const starText = rows => rows.length
+  ? `<span class="gold">★ ${(rows.reduce((t, r) => t + r.stars, 0) / rows.length).toFixed(1)}</span> <span class="muted">(${rows.length})</span>`
+  : `<span class="muted">No reviews yet</span>`;
+// Reviews and notifications need trovana_update.sql; without it they stay hidden
+const soft = async query => { try { const { data, error } = await query; return error ? null : data; } catch { return null; } };
+const badge = p => p?.is_verified ? ` <span class="tick">✔ Verified</span>` : "";
+
+/* ---------- landing page ---------- */
+function installApp() {
+  if (matchMedia("(display-mode: standalone)").matches) return toast("Trovana is already on your home screen.");
+  if (installEvent) { installEvent.prompt(); installEvent = null; return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  sheet(`<h3>Add Trovana to your home screen</h3><p>${ios
+    ? "Open this page in Safari, tap the Share button, then tap <b>Add to Home Screen</b>."
+    : "In Chrome, tap the <b>⋮</b> menu, then tap <b>Add to Home screen</b> or <b>Install app</b>."}</p>`);
+}
+
+function welcome() {
+  app.className = "nonav";
+  const step = (n, t, d) => `<div class="box item"><div class="num">${n}</div><div><b>${t}</b><div class="muted">${d}</div></div></div>`;
+  const faq = (question, answer) => `<details><summary>${question}</summary><p>${answer}</p></details>`;
+  app.innerHTML = `<div class="land">
+    <section class="hero">
+      <div class="top"><div class="logo"><img src="icon-192.png" alt="" width="36" height="36"><span>Tro<b>vana</b></span></div><a href="#/signin">Sign in</a></div>
+      <img class="mark" src="icon-192.png" alt="Trovana logo" width="96" height="96">
+      <h1>Your closet can <em>pay you.</em></h1>
+      <p>Sell the shoes and clothes you no longer wear. Find good pre-owned pieces from students around you.</p>
+      <div class="stack"><a class="btn" href="#/signup">Start selling</a><a class="btn alt" href="#/home">Browse items</a></div>
+      <div class="art" aria-hidden="true"><div class="tile"><span>👟</span>Sneakers</div><div class="tile"><span>🧥</span>Jackets</div><div class="tile"><span>👖</span>Jeans</div></div>
+    </section>
+    <section class="sec"><h2>How it works</h2>
+      ${step(1, "Snap and list", "Add photos, size, condition and your price.")}
+      ${step(2, "Chat", "Buyers message you inside the app.")}
+      ${step(3, "Meet and get paid", "They check the item, then pay you.")}
+    </section>
+    <section class="sec"><h2>Built with safety in mind</h2>
+      <div class="box">🤝 Pay only after you've seen the item</div>
+      <div class="box">⭐ Only buyers with a completed order can review</div>
+      <div class="box">🚩 Report or block anyone from the ⋮ menu</div>
+    </section>
+    <section class="sec"><h2>Questions</h2>
+      ${faq("Is it free?", "Yes. Listing and buying are free for now.")}
+      ${faq("How do I pay?", "You pay the seller at the meet-up, after checking the item. In-app payment is not available yet.")}
+      ${faq("Do you deliver?", "Not yet. Buyers and sellers meet in person.")}
+    </section>
+    <section class="sec stack" style="padding-bottom:30px">
+      <a class="btn" href="#/signup">Create free account</a><button class="btn alt" id="install">Add to Home screen</button>
+      <p class="muted" style="text-align:center"><a href="#/about">About</a> · <a href="#/terms">Terms</a> · <a href="#/privacy">Privacy</a> · <a href="#/help">Safety</a></p>
+    </section></div>`;
+  on("#install", "click", installApp);
+}
+
+/* ---------- sign up, sign in, password ---------- */
+const passwordField = (label, auto) => `<label for="pw">${label}</label><div class="peek"><input id="pw" type="password" required minlength="6" autocomplete="${auto}"><button type="button" data-peek>Show</button></div>`;
+
+function auth(mode) {
+  const up = mode === "signup";
+  page(`${bar(up ? "Create account" : "Welcome back")}<form class="pad" id="f">
+    ${googleOn ? `<button type="button" class="btn alt google" id="google"><b>G</b> Continue with Google</button>` : ""}
+    ${up ? `<label for="n">Full name</label><input id="n" required maxlength="60" autocomplete="name">` : ""}
+    <label for="e">Email</label><input id="e" type="email" required autocomplete="email">
+    ${passwordField("Password", up ? "new-password" : "current-password")}
+    ${up ? `<p class="muted" style="margin:8px 0 16px">Use at least 6 characters. By signing up you agree to our <a href="#/terms">Terms</a> and <a href="#/privacy">Privacy Policy</a>.</p>`
+         : `<p style="text-align:right;margin:10px 0 16px"><a href="#/forgot">Forgot password?</a></p>`}
+    <button class="btn">${up ? "Sign up" : "Sign in"}</button>
+    <p style="text-align:center;margin-top:16px">${up ? `Have an account? <a href="#/signin">Sign in</a>` : `New here? <a href="#/signup">Sign up</a>`}</p>
+  </form>`);
+  on("#google", "click", ev => busy(ev.currentTarget, async () => {
+    const r = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: baseUrl() } });
+    if (r.error) throw r.error;
+  }));
+  on("#f", "submit", ev => {
+    ev.preventDefault();
+    busy(ev.submitter, async () => {
+      const email = document.getElementById("e").value.trim();
+      const password = document.getElementById("pw").value;
+      const res = up
+        ? await db.auth.signUp({ email, password, options: { emailRedirectTo: baseUrl(), data: { full_name: document.getElementById("n").value.trim() } } })
+        : await db.auth.signInWithPassword({ email, password });
+      // An unconfirmed account that tries to sign in gets a fresh code
+      if (res.error && !up && /not confirmed/i.test(res.error.message)) {
+        const r = await db.auth.resend({ type: "signup", email });
+        if (r.error) throw r.error;
+        return codeScreen(email, "signup");
+      }
+      if (res.error) throw res.error;
+      if (!res.data.session) return codeScreen(email, "signup");
+      await setUser(res.data.session);
+      go("#/home");
+    });
+  });
+}
+
+// Six-digit code for confirming an account or resetting a password
+function codeScreen(email, type) {
+  page(`${bar("Enter your code", "", false)}<form class="pad" id="cf"><p>We sent a 6-digit code to <b>${esc(email)}</b>. Check spam too.</p>
+    <label for="code">Code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" required pattern="[0-9]{6}" maxlength="6" placeholder="000000" style="text-align:center;font-size:28px;letter-spacing:8px">
+    <button class="btn" style="margin-top:16px">Verify</button>
+    <button type="button" class="btn alt" id="again" style="margin-top:10px">Send a new code</button>
+    <p style="text-align:center;margin-top:16px"><a href="#/welcome">Cancel</a></p></form>`);
+  on("#cf", "submit", ev => {
+    ev.preventDefault();
+    busy(ev.submitter, async () => {
+      const r = await db.auth.verifyOtp({ email, token: document.getElementById("code").value.trim(), type: type === "signup" ? "email" : "recovery" });
+      if (r.error) throw new Error("That code is wrong or has expired.");
+      await setUser(r.data.session);
+      go(type === "signup" ? "#/home" : "#/newpassword");
+    });
+  });
+  on("#again", "click", ev => busy(ev.target, async () => {
+    const r = type === "signup" ? await db.auth.resend({ type: "signup", email }) : await db.auth.resetPasswordForEmail(email);
+    if (r.error) throw r.error;
+    toast("New code sent.");
+  }));
+}
+
+function forgot() {
+  page(`${bar("Reset password")}<form class="pad" id="f"><p>Enter your email and we'll send you a 6-digit code.</p>
+    <label for="e">Email</label><input id="e" type="email" required autocomplete="email"><button class="btn" style="margin-top:16px">Send code</button></form>`);
+  on("#f", "submit", ev => {
+    ev.preventDefault();
+    busy(ev.submitter, async () => {
+      const email = document.getElementById("e").value.trim();
+      const r = await db.auth.resetPasswordForEmail(email);
+      if (r.error) throw r.error;
+      codeScreen(email, "recovery");
+    });
+  });
+}
+
+function newPassword() {
+  if (!user) return go("#/forgot");
+  page(`${bar("New password", "", false)}<form class="pad" id="f">${passwordField("New password", "new-password")}<button class="btn" style="margin-top:16px">Save password</button></form>`);
+  on("#f", "submit", ev => {
+    ev.preventDefault();
+    busy(ev.submitter, async () => {
+      const r = await db.auth.updateUser({ password: document.getElementById("pw").value });
+      if (r.error) throw r.error;
+      recovering = false; toast("Password changed."); go("#/home");
+    });
+  });
+}
+
+/* ---------- legal ---------- */
+function legal(kind) {
+  const part = (h, t) => `<h3>${h}</h3><p>${t}</p>`;
+  const terms = part("What Trovana is", "Trovana connects people who want to buy and sell pre-owned shoes and clothes. Trovana does not own, inspect or deliver any item.")
+    + part("Your listings", "List only items you own and may sell. Describe them honestly, with your own photos. No fake, stolen or prohibited goods.")
+    + part("Buying and paying", "Buyers and sellers agree the meet-up and pay each other directly. Check the item before paying. Trovana does not hold money or give refunds.")
+    + part("Conduct", "Treat others with respect. Scams, harassment and misuse can lead to removal of listings or accounts.");
+  const privacy = part("What we collect", "Your name, email, campus, profile photo, listings, messages, orders, reviews and reports.")
+    + part("Why", "To run your account and let buyers and sellers find and contact each other.")
+    + part("Who can see it", "Your name, campus, photo, listings and reviews are public. Chats and orders are shown only to the people in them. The team running Trovana can access stored data to keep the service safe.")
+    + part("Where it is kept", "Data is stored with Supabase, and the website is hosted on GitHub Pages.")
+    + part("Your choices", "You can edit your profile and delete available listings. You can ask for your account and data to be deleted.");
+  page(`${bar(kind === "terms" ? "Terms of use" : "Privacy policy")}<div class="pad legal">${kind === "terms" ? terms : privacy}
+    ${SUPPORT_EMAIL ? part("Contact", `<a href="mailto:${esc(SUPPORT_EMAIL)}">${esc(SUPPORT_EMAIL)}</a>`) : ""}</div>`);
+}
+
+function paintBell() {
+  document.querySelectorAll(".bell").forEach(b => {
+    b.querySelector(".count")?.remove();
+    if (unread) b.insertAdjacentHTML("beforeend", `<span class="count">${unread > 9 ? "9+" : unread}</span>`);
+  });
+}
+async function countUnread() {
+  if (!user) { unread = 0; return; }
+  const rows = await soft(db.from("notifications").select("id").eq("user_id", user.id).eq("is_read", false));
+  unread = rows ? rows.length : 0;
+  paintBell();
+}
+function watchNotifications() {
+  if (noteChannel) { db.removeChannel(noteChannel); noteChannel = null; }
+  if (!user) return;
+  noteChannel = db.channel("notes-" + user.id + "-" + Date.now())
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "notifications", filter: "user_id=eq." + user.id }, p => {
+      if (p.new.link === location.hash) return markRead(p.new.link);
+      toast(p.new.title); countUnread();
+    }).subscribe();
+}
+async function markRead(link) {
+  await soft(db.from("notifications").update({ is_read: true }).eq("user_id", user.id).eq("link", link));
+  countUnread();
+}
+async function notifications(my) {
+  const rows = await soft(db.from("notifications").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50));
+  if (my !== token) return;
+  page(`${bar("Notifications", rows?.length ? `<button class="btn alt small" id="all">Mark all read</button>` : "")}<div class="pad">${rows?.length
+    ? rows.map(n => `<a class="box ${n.is_read ? "" : "unread"}" style="display:block;color:inherit" href="${esc(n.link)}"><b>${esc(n.title)}</b><p class="muted">${esc(n.body)} · ${when(n.created_at)}</p></a>`).join("")
+    : empty("Nothing new yet.")}</div>`);
+  on("#all", "click", ev => busy(ev.target, async () => {
+    await q(db.from("notifications").update({ is_read: true }).eq("user_id", user.id));
+    await countUnread(); route();
+  }));
+}
+
+async function setUser(session) {
+  const changed = user?.id !== session?.user?.id;
+  user = session?.user || null;
+  profile = null;
+  if (changed) { watchNotifications(); countUnread(); }
+  if (user) {
+    const { data } = await db.from("profiles").select("*").eq("id", user.id).maybeSingle();
+    profile = data;
+  }
+}
+
+/* ---------- home and explore ---------- */
+async function home(my) {
+  const list = await q(db.from("listings").select(LIST_COLS).eq("status", "available").order("created_at", { ascending: false }).limit(12));
+  const hot = (await soft(db.rpc("trending"))) || [];
+  if (my !== token) return;
+  page(`<header><div class="logo"><img src="icon-192.png" alt="" width="36" height="36"><span>Tro<b>vana</b></span></div><a href="#/cart" aria-label="Cart" style="font-size:20px">🛒</a><a class="bell" href="#/notifications" aria-label="Notifications">${icon("bell")}</a><a href="#/chats" aria-label="Chats">${icon("chat")}</a></header>
+    <div class="pad"><div class="banner"><h2>Find great deals near you!</h2><p>Pre-owned. Affordable. Stylish.</p><a href="#/explore">Shop now →</a></div>
+    <form class="search" id="s"><input id="term" type="search" placeholder="Search shoes, clothes..." aria-label="Search"><button aria-label="Search">${icon("search")}</button></form>
+    <div class="chips"><a href="#/explore/shoes">👟 Shoes</a><a href="#/explore/clothes">👕 Clothes</a><a href="#/explore/men">Men</a><a href="#/explore/women">Women</a></div>
+    ${hot.length ? `<h3>🔥 Trending</h3>${grid(hot)}` : ""}
+    <h3>Just listed</h3>
+    ${list.length ? grid(list) : `<div class="box" style="text-align:center;padding:30px 20px"><div style="font-size:46px">🛍️</div><h3>Be the first seller</h3><p class="muted" style="margin-bottom:14px">Your item will be at the top for everyone to see.</p><div class="stack"><a class="btn" href="#/sell">List an item</a><button class="btn alt" id="invite">Invite friends</button></div></div>`}</div>`, "home");
+  on("#invite", "click", () => shareLink(baseUrl()));
+  on("#s", "submit", ev => { ev.preventDefault(); go("#/explore/all/" + encodeURIComponent(document.getElementById("term").value.trim())); });
+}
+
+async function explore(my, filter = "all", term = "") {
+  let query = db.from("listings").select(LIST_COLS).eq("status", "available");
+  if (filter === "shoes" || filter === "clothes") query = query.eq("category", filter);
+  if (filter === "men" || filter === "women") query = query.in("gender", [filter, "unisex"]);
+  if (filters.size) query = query.eq("size", filters.size);
+  if (filters.condition) query = query.eq("condition", filters.condition);
+  if (filters.max) query = query.lte("price", Number(filters.max));
+  if (term) query = query.ilike("title", "%" + term.replace(/[\\%_]/g, "\\$&") + "%");
+  const [col, ascending] = sortBy === "low" ? ["price", true] : sortBy === "high" ? ["price", false] : ["created_at", false];
+  const list = await q(query.order(col, { ascending }).limit(60));
+  if (my !== token) return;
+  const enc = term ? "/" + encodeURIComponent(term) : "";
+  page(`${bar("Explore", "", false)}<div class="pad">
+    <form class="search" id="s"><input id="term" type="search" value="${esc(term)}" placeholder="Search by item name" aria-label="Search"><button aria-label="Search">${icon("search")}</button></form>
+    <div class="chips">${["all","shoes","clothes","men","women"].map(f => `<a class="${f === filter ? "on" : ""}" href="#/explore/${f}${enc}">${f[0].toUpperCase() + f.slice(1)}</a>`).join("")}</div>
+    <div class="filters"><select id="fsize" aria-label="Size"><option value="">Any size</option>${[...new Set([...SIZES.shoes, ...SIZES.clothes])].map(v => `<option ${v === filters.size ? "selected" : ""}>${v}</option>`).join("")}</select>
+    <select id="fcond" aria-label="Condition"><option value="">Any condition</option>${Object.entries(CONDITIONS).map(([v, t]) => `<option value="${v}" ${v === filters.condition ? "selected" : ""}>${t}</option>`).join("")}</select>
+    <input id="fmax" type="number" inputmode="numeric" min="0" placeholder="Max price ₦" value="${esc(filters.max)}" aria-label="Maximum price">
+    <button class="btn alt small" id="clear">Clear filters</button></div>
+    <select id="sort" aria-label="Sort" style="margin-bottom:10px">${[["new","Newest first"],["low","Price: low to high"],["high","Price: high to low"]].map(([v, t]) => `<option value="${v}" ${v === sortBy ? "selected" : ""}>${t}</option>`).join("")}</select>
+    ${list.length ? grid(list) : empty("Nothing found. Try another word or filter.")}</div>`, "explore");
+  for (const [sel, key] of [["#fsize","size"],["#fcond","condition"],["#fmax","max"]]) on(sel, "change", ev => { filters[key] = ev.target.value; route(); });
+  on("#clear", "click", () => { filters = { size: "", condition: "", max: "" }; route(); });
+  on("#sort", "change", ev => { sortBy = ev.target.value; route(); });
+  on("#s", "submit", ev => { ev.preventDefault(); go(`#/explore/${filter}/${encodeURIComponent(document.getElementById("term").value.trim())}`); });
+}
+
+/* ---------- list and edit an item ---------- */
+// Shrinks a photo to stay under the 1 MB limit
+async function compress(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    await new Promise((ok, no) => { img.onload = ok; img.onerror = () => no(new Error("That photo could not be read. Use a JPG or PNG.")); img.src = url; });
+    const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.width * scale));
+    c.height = Math.max(1, Math.round(img.height * scale));
+    const x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+    x.drawImage(img, 0, 0, c.width, c.height);
+    for (const quality of [0.8, 0.65, 0.5, 0.35]) {
+      const blob = await new Promise(ok => c.toBlob(ok, "image/jpeg", quality));
+      if (blob && blob.size < 1000000) return blob;
+    }
+    throw new Error("That photo is too large.");
+  } finally { URL.revokeObjectURL(url); }
+}
+
+async function sell(my, editId) {
+  let l = {};
+  if (editId) {
+    l = await q(db.from("listings").select("*").eq("id", editId).single());
+    if (l.seller_id !== user.id || l.status !== "available") return go("#/item/" + editId);
+  }
+  if (my !== token) return;
+  let photos = (l.image_paths || []).map(path => ({ path, url: photo(path) }));
+  const removed = [];
+  const opt = (v, label, cur) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(label)}</option>`;
+
+  page(`${bar(editId ? "Edit item" : "List an item")}<form class="pad" id="f">
+    <label class="upload" for="files">📷 Tap to add photos<br><span class="muted">Up to 5. Use real pictures of your item.</span></label>
+    <input id="files" type="file" accept="image/*" multiple hidden><div class="thumbs" id="thumbs"></div>
+    <label for="title">Item title *</label><input id="title" required minlength="3" maxlength="80" value="${esc(l.title)}" placeholder="e.g. White sneakers">
+    <label for="category">Category *</label><select id="category" required>${opt("","Select category",l.category || "")}${opt("shoes","Shoes",l.category)}${opt("clothes","Clothes",l.category)}</select>
+    <label for="gender">For *</label><select id="gender">${opt("unisex","Unisex",l.gender)}${opt("men","Men",l.gender)}${opt("women","Women",l.gender)}</select>
+    <label for="size">Size *</label><select id="size" required></select>
+    <label for="condition">Condition *</label><select id="condition" required>${opt("","Select condition",l.condition || "")}${Object.entries(CONDITIONS).map(([v, t]) => opt(v, t, l.condition)).join("")}</select>
+    <label for="price">Price (₦) *</label><input id="price" type="number" inputmode="numeric" required min="100" max="100000000" step="1" value="${esc(l.price)}">
+    <label for="loc">Meet-up location *</label><input id="loc" required maxlength="80" value="${esc(l.location || profile?.campus || "Uniport")}">
+    <label for="desc">Description *</label><textarea id="desc" required maxlength="1000" placeholder="Be honest about any marks or faults.">${esc(l.description)}</textarea>
+    <button class="btn" style="margin-top:16px">${editId ? "Save changes" : "Post item →"}</button></form>`);
+
+  const $ = id => document.getElementById(id);
+  const sizes = () => { $("size").innerHTML = opt("", "Select size", "") + (SIZES[$("category").value] || []).map(s => opt(s, s, l.size)).join(""); };
+  const draw = () => { $("thumbs").innerHTML = photos.map((p, i) => `<div><img src="${esc(p.url)}" alt="Photo ${i + 1}"><button type="button" data-i="${i}" aria-label="Remove photo">×</button></div>`).join(""); };
+  sizes(); draw();
+  on("#category", "change", sizes);
+  on("#files", "change", async ev => {
+    const files = [...ev.target.files];
+    ev.target.value = "";
+    if (photos.length + files.length > 5) toast("Only 5 photos are allowed.");
+    for (const file of files.slice(0, 5 - photos.length)) {
+      try { const blob = await compress(file); if (photos.length < 5) photos.push({ blob, url: URL.createObjectURL(blob) }); draw(); }
+      catch (e) { toast(e.message); }
+    }
+  });
+  on("#thumbs", "click", ev => {
+    const i = ev.target.dataset.i;
+    if (i === undefined) return;
+    const [p] = photos.splice(Number(i), 1);
+    if (p.path) removed.push(p.path);
+    draw();
+  });
+  on("#f", "submit", ev => {
+    ev.preventDefault();
+    busy(ev.submitter, async () => {
+      if (!photos.length) return toast("Add at least one photo.");
+      const row = {
+        title: $("title").value.trim(), category: $("category").value, gender: $("gender").value,
+        size: $("size").value, condition: $("condition").value, price: Number($("price").value),
+        description: $("desc").value.trim(), location: $("loc").value.trim()
+      };
+      if (row.title.length < 3 || !row.description || !row.location) return toast("Please fill in every field.");
+      if (!Number.isInteger(row.price)) return toast("Enter the price as a whole number.");
+      toast("Uploading...");
+      const uploaded = [];
+      try {
+        for (const p of photos) {
+          if (!p.blob) continue;
+          const path = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.jpg`;
+          await q(db.storage.from(BUCKET).upload(path, p.blob, { contentType: "image/jpeg" }));
+          uploaded.push(path); p.path = path; delete p.blob;
+        }
+        row.image_paths = photos.map(p => p.path);
+        const saved = editId
+          ? await q(db.from("listings").update(row).eq("id", editId).select("id").single())
+          : await q(db.from("listings").insert(row).select("id").single());
+        if (removed.length) await db.storage.from(BUCKET).remove(removed);
+        toast(editId ? "Saved." : "Your item is live!");
+        go("#/item/" + saved.id);
+      } catch (e) {
+        if (uploaded.length) {
+          await db.storage.from(BUCKET).remove(uploaded);
+          throw new Error("Could not save: " + friendly(e) + " Please add the photos again.");
+        }
+        throw e;
+      }
+    });
+  });
+}
+
+/* ---------- item, report, block ---------- */
+function sheet(html) {
+  dlg.innerHTML = `<div class="stack">${html}<button class="btn alt" data-close>Cancel</button></div>`;
+  dlg.showModal();
+}
+
+async function shareLink(url) {
+  try {
+    if (navigator.share) await navigator.share({ title: "Trovana", url });
+    else { await navigator.clipboard.writeText(url); toast("Link copied."); }
+  } catch {}
+}
+
+function safetyMenu(otherId, listingId, share) {
+  sheet(`${share ? `<button class="btn alt" id="share">Share item</button>` : ""}
+    ${otherId !== user?.id ? `<button class="btn alt" id="rep">Report user</button><button class="btn danger" id="blk">Block user</button>` : ""}`);
+  on("#share", "click", async () => {
+    dlg.close();
+    try {
+      if (navigator.share) await navigator.share({ title: "Trovana", url: location.href });
+      else { await navigator.clipboard.writeText(location.href); toast("Link copied."); }
+    } catch {}
+  });
+  on("#rep", "click", () => {
+    dlg.close();
+    if (!user) return go("#/signin");
+    sheet(`<h3>Report user</h3><form id="rf" class="stack">
+      <select id="reason" aria-label="Reason"><option value="fake_item">Fake item</option><option value="scam">Scam or fraud</option><option value="behaviour">Inappropriate behaviour</option><option value="other">Other</option></select>
+      <textarea id="details" maxlength="1000" placeholder="Tell us more (optional)"></textarea>
+      <button class="btn">Submit report</button></form>`);
+    on("#rf", "submit", ev => {
+      ev.preventDefault();
+      busy(ev.submitter, async () => {
+        await q(db.from("reports").insert({ reported_user_id: otherId, listing_id: listingId,
+          reason: document.getElementById("reason").value, details: document.getElementById("details").value.trim() || null }));
+        dlg.close(); toast("Report sent. Thank you.");
+      });
+    });
+  });
+  on("#blk", "click", ev => {
+    if (!user) { dlg.close(); return go("#/signin"); }
+    busy(ev.target, async () => {
+      const { error } = await db.from("blocks").insert({ blocked_id: otherId });
+      if (error && error.code !== "23505") throw error;
+      dlg.close(); toast("User blocked. You can undo this in Profile.");
+    });
+  });
+}
+
+async function item(my, id) {
+  const l = await q(db.from("listings").select(LIST_COLS).eq("id", id).maybeSingle());
+  if (my !== token) return;
+  if (!l) return page(bar("Item") + empty("This item is no longer available.", "#/home", "Go home"));
+  let saved = false;
+  if (user) saved = !!(await q(db.from("favorites").select("listing_id").eq("listing_id", id).eq("user_id", user.id).maybeSingle()));
+  if (my !== token) return;
+  const mine = user?.id === l.seller_id;
+  const open = l.status === "available";
+  const name = l.seller?.full_name || "Seller";
+  const similar = ((await soft(db.from("listings").select("*").eq("category", l.category).eq("status", "available").order("created_at", { ascending: false }).limit(5))) || []).filter(x => x.id !== l.id).slice(0, 4);
+  const reviews = (await soft(db.from("reviews").select("stars").eq("seller_id", l.seller_id))) || [];
+  if (my !== token) return;
+
+  page(`${bar(l.title, `<button id="more" aria-label="More options">${icon("more")}</button>`)}<div class="pad">
+    <div class="gallery">${l.image_paths.length ? l.image_paths.map(p => `<img class="ph" src="${esc(photo(p))}" alt="${esc(l.title)}">`).join("") : thumb(l)}</div>
+    ${l.image_paths.length > 1 ? `<p class="muted">Swipe to see ${l.image_paths.length} photos</p>` : ""}
+    <h3>${esc(l.title)}</h3><div class="price">${naira(l.price)}</div>
+    <div class="facts"><div>Condition<b>${esc(CONDITIONS[l.condition])}</b></div><div>Size<b>${esc(l.size)}</b></div><div>Location<b>${esc(l.location)}</b></div></div>
+    <div class="box item">${face(l.seller)}<div><a href="#/seller/${l.seller_id}" style="color:inherit"><b>${esc(name)}</b></a>${badge(l.seller)}<p>${starText(reviews)}</p></div>
+      ${mine ? "" : `<button class="btn alt small" id="chat">Chat seller</button>`}</div>
+    <h3>Description</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:16px">${esc(l.description)}</p>
+    ${!open ? `<p class="box">This item is ${esc(l.status)}.</p>` : ""}
+    <div class="row">${mine
+      ? (open ? `<a class="btn alt" href="#/edit/${l.id}">Edit</a><button class="btn danger" id="del">Delete</button>` : "")
+      : `<button class="btn alt" id="save">${saved ? "♥ Saved" : "♡ Save"}</button>${open ? `<button class="btn" id="buy">Buy now</button>` : ""}`}</div>
+    ${!mine && open ? `<button class="btn alt" id="tocart" style="margin-top:10px">🛒 ${cartIds().includes(l.id) ? "View cart" : "Add to cart"}</button>` : ""}
+    ${similar.length ? `<h3>You may also like</h3>${grid(similar)}` : ""}</div>`);
+
+  const need = () => { if (user) return false; go("#/signin"); return true; };
+  on("#more", "click", () => safetyMenu(l.seller_id, l.id, true));
+  on("#tocart", "click", ev => {
+    if (need()) return;
+    if (cartIds().includes(l.id)) return go("#/cart");
+    setCart([...cartIds(), l.id]); ev.target.textContent = "🛒 View cart"; toast("Added to cart.");
+  });
+  on("#buy", "click", () => { if (!need()) go("#/checkout/" + l.id); });
+  on("#save", "click", ev => {
+    if (need()) return;
+    busy(ev.target, async () => {
+      await q(saved ? db.from("favorites").delete().eq("listing_id", id).eq("user_id", user.id) : db.from("favorites").insert({ listing_id: id }));
+      saved = !saved;
+      ev.target.textContent = saved ? "♥ Saved" : "♡ Save";
+    });
+  });
+  on("#chat", "click", ev => {
+    if (need()) return;
+    busy(ev.target, async () => {
+      let c = await q(db.from("conversations").select("id").eq("listing_id", l.id).eq("buyer_id", user.id).maybeSingle());
+      if (!c) c = await q(db.from("conversations").insert({ listing_id: l.id, seller_id: l.seller_id }).select("id").single());
+      go("#/chat/" + c.id);
+    });
+  });
+  on("#del", "click", () => {
+    sheet(`<h3>Delete this item?</h3><p>Its chats will be deleted too.</p><button class="btn danger" id="yes">Yes, delete</button>`);
+    on("#yes", "click", ev => busy(ev.target, async () => {
+      const { error } = await db.from("listings").delete().eq("id", l.id);
+      dlg.close();
+      if (error?.code === "23503") return toast("This item has order history, so it can't be deleted.");
+      if (error) throw error;
+      if (l.image_paths.length) await db.storage.from(BUCKET).remove(l.image_paths);
+      toast("Item deleted."); go("#/profile");
+    }));
+  });
+}
+
+/* ---------- chats ---------- */
+const CONVO_COLS = "*, listing:listings(id,title,price,image_paths,status), buyer:profiles!conversations_buyer_id_fkey(id,full_name,is_verified), seller:profiles!conversations_seller_id_fkey(id,full_name,is_verified)";
+const otherIn = c => c.buyer_id === user.id ? c.seller : c.buyer;
+
+async function chats(my) {
+  const list = await q(db.from("conversations").select(CONVO_COLS).order("created_at", { ascending: false }));
+  if (my !== token) return;
+  page(`${bar("Chats", "", false)}<div class="pad">${list.length ? list.map(c => `<a class="box item" href="#/chat/${c.id}">${thumb(c.listing)}
+    <div><b>${esc(otherIn(c)?.full_name)}</b><p class="muted">${esc(c.listing?.title)} · ${naira(c.listing?.price)}</p></div></a>`).join("")
+    : empty("No chats yet. Open an item and tap Chat seller.", "#/explore", "Browse items")}</div>`, "chat");
+}
+
+async function chat(my, id) {
+  const c = await q(db.from("conversations").select(CONVO_COLS).eq("id", id).maybeSingle());
+  if (my !== token) return;
+  if (!c) return go("#/chats");
+  const other = otherIn(c);
+  markRead("#/chat/" + id);
+  page(`${bar(other?.full_name || "Chat", `<button id="more" aria-label="More options">${icon("more")}</button>`)}
+    <div class="pad"><a class="box item" href="#/item/${c.listing_id}">${thumb(c.listing)}<div><p>${esc(c.listing?.title)}</p><b>${naira(c.listing?.price)}</b></div></a>
+    <p class="muted">Meet in a busy public place. Check the item before you pay.</p></div>
+    <div class="msgs" id="msgs"></div>
+    <form class="composer" id="send"><input id="body" maxlength="1000" placeholder="Type a message..." autocomplete="off" aria-label="Message"><button aria-label="Send">${icon("send")}</button></form>`);
+
+  const seen = new Set();
+  const add = m => {
+    const box = document.getElementById("msgs");
+    if (my !== token || !box || seen.has(m.id)) return;
+    seen.add(m.id);
+    const d = document.createElement("div");
+    d.className = "msg" + (m.sender_id === user.id ? " me" : "");
+    d.textContent = m.body;
+    const s = document.createElement("small");
+    s.textContent = when(m.created_at);
+    d.appendChild(s); box.appendChild(d);
+    window.scrollTo(0, document.body.scrollHeight);
+  };
+  const load = async () => {
+    const rows = await q(db.from("messages").select("*").eq("conversation_id", id).order("created_at", { ascending: false }).limit(200));
+    rows.reverse().forEach(add);
+  };
+  // Listen first, then load, so no message slips between the two
+  channel = db.channel("chat-" + id + "-" + my)
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: "conversation_id=eq." + id }, p => add(p.new))
+    .subscribe(status => { if (status === "SUBSCRIBED") load().catch(() => {}); });
+  await load();
+
+  on("#more", "click", () => safetyMenu(other.id, c.listing_id, false));
+  on("#send", "submit", ev => {
+    ev.preventDefault();
+    const input = document.getElementById("body");
+    const body = input.value.trim();
+    if (!body) return;
+    busy(ev.submitter || document.querySelector("#send button"), async () => {
+      const { data, error } = await db.from("messages").insert({ conversation_id: id, body }).select().single();
+      if (error?.code === "42501") return toast("You can't message this user.");
+      if (error) throw error;
+      input.value = ""; add(data);
+    });
+  });
+}
+
+/* ---------- checkout and orders ---------- */
+async function cartPage(my) {
+  const ids = cartIds();
+  const list = ids.length ? await q(db.from("listings").select("*").in("id", ids)) : [];
+  if (my !== token) return;
+  const total = list.filter(l => l.status === "available").reduce((t, l) => t + l.price, 0);
+  page(`${bar("My cart")}<div class="pad">${list.length ? list.map(l => `<div class="box"><a class="item" href="#/item/${l.id}">${thumb(l)}<div><p>${esc(l.title)}</p><b>${naira(l.price)}</b><p class="muted">${esc(l.location)}</p></div></a>
+    <div class="row" style="margin-top:10px"><button class="btn alt small" data-drop="${l.id}">Remove</button>${l.status === "available" ? `<a class="btn small" href="#/checkout/${l.id}">Checkout</a>` : `<span class="muted">No longer available</span>`}</div></div>`).join("")
+    + `<p class="box"><b>Total: ${naira(total)}</b><br><span class="muted">You check out each item separately, because each has its own seller and meet-up.</span></p>` : empty("Your cart is empty.", "#/explore", "Browse items")}</div>`);
+  app.querySelectorAll("[data-drop]").forEach(b => b.addEventListener("click", () => { setCart(cartIds().filter(x => x !== b.dataset.drop)); route(); }));
+}
+
+async function checkout(my, id) {
+  const l = await q(db.from("listings").select("*").eq("id", id).maybeSingle());
+  if (my !== token) return;
+  if (!l || l.status !== "available" || l.seller_id === user.id) return go("#/item/" + id);
+  page(`${bar("Checkout")}<div class="pad"><div class="box item">${thumb(l)}<div><p>${esc(l.title)}</p><div class="muted">Size ${esc(l.size)}</div><b>${naira(l.price)}</b></div></div>
+    <h3>Payment method</h3>
+    <label class="box pay"><input type="radio" checked><span><b>Pay on meet-up</b><br><span class="muted">After checking the item</span></span></label>
+    <label class="box pay" style="opacity:.55"><input type="radio" disabled><span><b>In-app payment</b><br><span class="muted">Coming soon</span></span></label>
+    <p class="box">Meet at: <b>${esc(l.location)}</b><br><span class="muted">Agree the time in chat. Never send money before you see the item.</span></p>
+    <button class="btn" id="confirm">Confirm order</button></div>`);
+  on("#confirm", "click", ev => busy(ev.target, async () => {
+    const orderId = await q(db.rpc("place_order", { p_listing: id }));
+    setCart(cartIds().filter(x => x !== id));
+    toast("Order placed."); go("#/order/" + orderId);
+  }));
+}
+
+const ORDER_COLS = "*, listing:listings(id,title,image_paths,location), buyer:profiles!orders_buyer_id_fkey(full_name), seller:profiles!orders_seller_id_fkey(full_name)";
+const STATUS = { placed: "Waiting for seller", confirmed: "Seller confirmed", ready: "Ready for pick-up", completed: "Completed", cancelled: "Cancelled" };
+
+async function orders(my, kind) {
+  const col = kind === "sales" ? "seller_id" : "buyer_id";
+  const list = await q(db.from("orders").select(ORDER_COLS).eq(col, user.id).order("created_at", { ascending: false }));
+  if (my !== token) return;
+  page(`${bar(kind === "sales" ? "My sales" : "My purchases")}<div class="pad">${kind === "sales" ? `<div class="box"><span class="muted">Earned from completed sales</span><div class="price">${naira(list.filter(o => o.status === "completed").reduce((t, o) => t + o.price, 0))}</div></div>` : ""}${list.length ? list.map(o => `<a class="box item" href="#/order/${o.id}">${thumb(o.listing)}
+    <div><p>${esc(o.listing?.title)}</p><b>${naira(o.price)}</b><p class="muted">${STATUS[o.status]}</p></div></a>`).join("") : empty("No orders yet.")}</div>`);
+}
+
+async function order(my, id) {
+  const o = await q(db.from("orders").select(ORDER_COLS).eq("id", id).maybeSingle());
+  if (my !== token) return;
+  if (!o) return go("#/profile");
+  const seller = o.seller_id === user.id;
+  const steps = ["placed","confirmed","ready","completed"];
+  const at = steps.indexOf(o.status);
+  const labels = ["Order placed","Seller confirmed","Ready for pick-up","Order completed"];
+  const act = seller && o.status === "placed" ? ["confirmed","Confirm order"]
+    : seller && o.status === "confirmed" ? ["ready","Item is ready for pick-up"]
+    : !seller && o.status === "ready" ? ["completed","I've received it ✓"] : null;
+  const live = ["placed","confirmed","ready"].includes(o.status);
+  const done = o.status === "completed" ? await soft(db.from("reviews").select("stars,comment").eq("order_id", id)) : null;
+  if (my !== token) return;
+
+  page(`${bar("Order tracking", `<button id="refresh" class="btn alt small">Refresh</button>`)}<div class="pad">
+    <a class="box item" href="#/item/${o.listing_id}">${thumb(o.listing)}<div><p>${esc(o.listing?.title)}</p><b>${naira(o.price)}</b>
+    <p class="muted">${seller ? "Buyer: " + esc(o.buyer?.full_name) : "Seller: " + esc(o.seller?.full_name)}</p></div></a>
+    ${o.status === "cancelled" ? `<p class="box">This order was cancelled.</p>` : `<div class="box">${labels.map((t, i) => `<div class="step ${i <= at ? "done" : ""}"><span class="dot">${i <= at ? "✓" : ""}</span><div><b>${t}</b>${i === 2 ? `<div class="muted">Meet at ${esc(o.listing?.location)}</div>` : ""}</div></div>`).join("")}</div>`}
+    <p class="muted" style="margin-bottom:10px">${live ? (act ? "" : seller ? "Waiting for the buyer." : "Waiting for the seller.") + " Last update " + when(o.updated_at) : ""}</p>
+    ${done?.length ? `<div class="box"><b>${seller ? "Buyer's review" : "Your review"}</b><p class="gold">${"★".repeat(done[0].stars)}</p><p>${esc(done[0].comment)}</p></div>`
+      : done && !seller ? `<form class="box stack" id="review"><b>Rate the seller</b><div class="stars">${[1,2,3,4,5].map(n => `<button type="button" data-star="${n}" aria-label="${n} stars">★</button>`).join("")}</div>
+        <textarea id="comment" maxlength="500" placeholder="How did it go? (optional)"></textarea><button class="btn">Submit review</button></form>` : ""}
+    <div class="stack">${act ? `<button class="btn" id="act">${act[1]}</button>` : ""}
+    ${!seller && o.status === "completed" ? `<button class="btn alt" id="problem">Problem with item / ask for refund</button>` : ""}
+    ${live ? `<button class="btn alt" id="talk">Open chat</button><button class="btn danger" id="cancel">Cancel order</button>` : ""}</div></div>`);
+
+  const move = (btn, status) => busy(btn, async () => {
+    await q(db.rpc("update_order", { p_order: id, p_status: status }));
+    dlg.close(); route();
+  });
+  markRead("#/order/" + id);
+  let stars = 0;
+  document.querySelectorAll("[data-star]").forEach(b => b.addEventListener("click", () => {
+    stars = Number(b.dataset.star);
+    document.querySelectorAll("[data-star]").forEach(x => x.classList.toggle("on", Number(x.dataset.star) <= stars));
+  }));
+  on("#review", "submit", ev => {
+    ev.preventDefault();
+    if (!stars) return toast("Tap a star first.");
+    busy(ev.submitter, async () => {
+      await q(db.from("reviews").insert({ order_id: id, seller_id: o.seller_id, stars, comment: document.getElementById("comment").value.trim() || null }));
+      toast("Thanks for your review."); route();
+    });
+  });
+  on("#refresh", "click", route);
+  on("#problem", "click", () => {
+    sheet(`<h3>Tell us what happened</h3><p class="muted">You paid the seller directly, so Trovana can't refund money. Ask the seller in chat, and send us a report.</p>
+      <form id="pr" class="stack"><textarea id="what" required minlength="5" maxlength="900"></textarea><button class="btn">Send report</button></form>`);
+    on("#pr", "submit", ev => {
+      ev.preventDefault();
+      busy(ev.submitter, async () => {
+        await q(db.from("reports").insert({ reported_user_id: o.seller_id, listing_id: o.listing_id, reason: "other", details: "Refund request, order " + id + ": " + document.getElementById("what").value.trim() }));
+        dlg.close(); toast("Report sent.");
+      });
+    });
+  });
+  on("#act", "click", ev => move(ev.target, act[0]));
+  on("#cancel", "click", () => {
+    sheet(`<h3>Cancel this order?</h3><button class="btn danger" id="yes">Yes, cancel order</button>`);
+    on("#yes", "click", ev => move(ev.target, "cancelled"));
+  });
+  on("#talk", "click", ev => busy(ev.target, async () => {
+    const c = await q(db.from("conversations").select("id").eq("listing_id", o.listing_id).eq("buyer_id", o.buyer_id).maybeSingle());
+    if (c) return go("#/chat/" + c.id);
+    if (seller) return toast("The buyer has not started a chat yet.");
+    const n = await q(db.from("conversations").insert({ listing_id: o.listing_id, seller_id: o.seller_id }).select("id").single());
+    go("#/chat/" + n.id);
+  }));
+}
+
+/* ---------- profile ---------- */
+async function profilePage(my) {
+  const count = query => query.then(r => { if (r.error) throw r.error; return r.count || 0; });
+  const head = { count: "exact", head: true };
+  const [listings, bought, sold] = await Promise.all([
+    count(db.from("listings").select("*", head).eq("seller_id", user.id)),
+    count(db.from("orders").select("*", head).eq("buyer_id", user.id).eq("status", "completed")),
+    count(db.from("orders").select("*", head).eq("seller_id", user.id).eq("status", "completed"))
+  ]);
+  if (my !== token) return;
+  const name = profile?.full_name || "New user";
+  page(`${bar("Profile", "", false)}<div class="pad" style="text-align:center">
+    ${face(profile, "margin:auto;width:84px;height:84px;font-size:34px")}
+    <h3>${esc(name)}${badge(profile)}</h3><p class="muted">${esc(profile?.campus)}</p>
+    <div class="stats"><div><b>${listings}</b>Listings</div><div><b>${bought}</b>Bought</div><div><b>${sold}</b>Sold</div></div>
+    <div class="menu"><a href="#/notifications">Notifications <span>›</span></a><a href="#/seller/${user.id}">My public page <span>›</span></a><a href="#/mine">My listings <span>›</span></a><a href="#/orders/purchases">My purchases <span>›</span></a>
+    <a href="#/orders/sales">My sales <span>›</span></a><a href="#/saved">Favorites <span>›</span></a>
+    <button id="edit">Edit profile <span>›</span></button><a href="#/cart">My cart <span>›</span></a><a href="#/settings">Settings <span>›</span></a><a href="#/help">Help & support <span>›</span></a>
+    <button id="install">Add to Home screen <span>›</span></button><button id="out">Sign out <span>›</span></button></div></div>`, "user");
+  on("#install", "click", installApp);
+  on("#out", "click", ev => busy(ev.currentTarget, async () => { await db.auth.signOut(); await setUser(null); go("#/welcome"); }));
+  on("#edit", "click", () => {
+    sheet(`<h3>Edit profile</h3><form id="pf" class="stack"><input id="pn" required maxlength="60" value="${esc(name)}" aria-label="Name">
+      <input id="pc" required maxlength="80" value="${esc(profile?.campus)}" aria-label="Campus">
+      <label for="pa">Profile photo (optional)</label><input id="pa" type="file" accept="image/*"><button class="btn">Save</button></form>`);
+    on("#pf", "submit", ev => {
+      ev.preventDefault();
+      busy(ev.submitter, async () => {
+        const full_name = document.getElementById("pn").value.trim(), campus = document.getElementById("pc").value.trim();
+        if (!full_name || !campus) return toast("Fill in both fields.");
+        const changes = { full_name, campus };
+        const file = document.getElementById("pa").files[0];
+        const old = profile?.avatar_url;
+        if (file) {
+          changes.avatar_url = `${user.id}/avatar-${Date.now()}.jpg`;
+          await q(db.storage.from(BUCKET).upload(changes.avatar_url, await compress(file), { contentType: "image/jpeg" }));
+        }
+        profile = await q(db.from("profiles").update(changes).eq("id", user.id).select().single());
+        if (file && old) await db.storage.from(BUCKET).remove([old]);
+        dlg.close(); route();
+      });
+    });
+  });
+}
+
+async function sellerPage(my, id) {
+  const p = await q(db.from("profiles").select("*").eq("id", id).maybeSingle());
+  if (my !== token) return;
+  if (!p) return go("#/home");
+  const list = await q(db.from("listings").select(LIST_COLS).eq("seller_id", id).eq("status", "available").order("created_at", { ascending: false }));
+  const reviews = (await soft(db.from("reviews").select("stars,comment,created_at,by:profiles!reviews_reviewer_id_fkey(full_name)").eq("seller_id", id).order("created_at", { ascending: false }))) || [];
+  if (my !== token) return;
+  page(`${bar("Seller", `<button class="btn alt small" id="sharepage">Share</button>`)}<div class="pad" style="text-align:center">
+    ${face(p, "margin:auto;width:84px;height:84px;font-size:34px")}<h3>${esc(p.full_name)}${badge(p)}</h3><p class="muted">${esc(p.campus)}</p><p>${starText(reviews)}</p></div>
+    <div class="pad"><h3>Items for sale</h3>${list.length ? grid(list) : empty("No items for sale right now.")}
+    ${reviews.length ? `<h3>Reviews</h3>${reviews.map(r => `<div class="box"><span class="gold">${"★".repeat(r.stars)}</span> <b>${esc(r.by?.full_name)}</b><p>${esc(r.comment)}</p></div>`).join("")}` : ""}</div>`);
+  on("#sharepage", "click", () => shareLink(location.href));
+}
+
+async function mine(my) {
+  const list = await q(db.from("listings").select(LIST_COLS).eq("seller_id", user.id).order("created_at", { ascending: false }));
+  if (my !== token) return;
+  page(`${bar("My listings")}<div class="pad">${list.length ? grid(list) : empty("You haven't listed anything yet.", "#/sell", "List an item")}</div>`);
+}
+async function favorites(my) {
+  const rows = await q(db.from("favorites").select("listing:listings(*)").eq("user_id", user.id));
+  if (my !== token) return;
+  const list = rows.map(r => r.listing).filter(Boolean);
+  page(`${bar("Favorites")}<div class="pad">${list.length ? grid(list) : empty("Nothing saved yet.", "#/explore", "Browse items")}</div>`);
+}
+async function blocked(my) {
+  const rows = await q(db.from("blocks").select("blocked_id, person:profiles!blocks_blocked_id_fkey(full_name)").eq("blocker_id", user.id));
+  if (my !== token) return;
+  page(`${bar("Blocked users")}<div class="pad">${rows.length ? rows.map(r => `<div class="box row"><span style="flex:1">${esc(r.person?.full_name)}</span><button class="btn alt small" data-unblock="${esc(r.blocked_id)}">Unblock</button></div>`).join("") : empty("You haven't blocked anyone.")}</div>`);
+  app.querySelectorAll("[data-unblock]").forEach(b => b.addEventListener("click", () => busy(b, async () => {
+    await q(db.from("blocks").delete().eq("blocker_id", user.id).eq("blocked_id", b.dataset.unblock));
+    route();
+  })));
+}
+function help() {
+  const faq = (question, answer) => `<details><summary>${question}</summary><p>${answer}</p></details>`;
+  page(`${bar("Help & support")}<div class="pad"><h3>Stay safe</h3>${[
+    "Meet in a busy public place, in daytime if you can.",
+    "Check the item well before you pay.",
+    "Don't pay in advance, and don't trust a screenshot as proof of payment.",
+    "Never share your password, OTP or bank PIN.",
+    "Report fake items or scams from the ⋮ menu."
+  ].map(t => `<p class="box">${t}</p>`).join("")}<h3>Questions</h3>
+    ${faq("How do I sell?", "Tap +, add photos and details, then post.")}
+    ${faq("How do I get paid?", "The buyer pays you at the meet-up.")}
+    ${faq("Can Trovana refund me?", "No. Trovana does not hold money. Report the problem from your order.")}
+    <h3>Contact us</h3>${user ? `<form id="sf" class="stack"><textarea id="msg" required minlength="5" maxlength="1000" placeholder="How can we help?" aria-label="Message"></textarea><button class="btn">Send</button></form>` : `<p class="box"><a href="#/signin">Sign in</a> to send us a message.</p>`}</div>`);
+  on("#sf", "submit", ev => {
+    ev.preventDefault();
+    busy(ev.submitter, async () => {
+      await q(db.from("support_messages").insert({ message: document.getElementById("msg").value.trim() }));
+      ev.target.reset(); toast("Message sent.");
+    });
+  });
+}
+function about() {
+  page(`${bar("About Trovana")}<div class="pad legal" style="text-align:center"><img src="icon-192.png" alt="Trovana logo" width="120" height="120"><h3>Buy. Sell. Rediscover.</h3>
+    <p>Trovana is a marketplace for pre-owned shoes and clothes, made for students and young people. Give what you no longer wear a second owner.</p></div>`);
+}
+function settings() {
+  page(`${bar("Settings")}<div class="pad menu"><a href="#/forgot">Change password <span>›</span></a><a href="#/blocked">Blocked users <span>›</span></a>
+    <a href="#/privacy">Privacy <span>›</span></a><a href="#/help">Help & support <span>›</span></a><a href="#/about">About us <span>›</span></a>
+    <a href="#/terms">Terms of use <span>›</span></a><button id="remove">Delete my account <span>›</span></button></div>`);
+  on("#remove", "click", () => {
+    sheet(`<h3>Ask us to delete your account?</h3><p>We'll remove your account and data.</p><button class="btn danger" id="yes">Send request</button>`);
+    on("#yes", "click", ev => busy(ev.target, async () => {
+      await q(db.from("support_messages").insert({ message: "Please delete my account and data." }));
+      dlg.close(); toast("Request sent.");
+    }));
+  });
+}
+
+/* ---------- router ---------- */
+const PRIVATE = ["cart","settings","notifications","sell","edit","chats","chat","checkout","orders","order","profile","mine","saved","blocked"];
+
+async function route() {
+  const my = ++token;
+  if (channel) { db.removeChannel(channel); channel = null; }
+  if (dlg.open) dlg.close();
+  let parts;
+  try { parts = location.hash.slice(2).split("/").map(decodeURIComponent); } catch { parts = []; }
+  const [name, a, b] = parts;
+  window.scrollTo(0, 0);
+  setTimeout(paintBell, 0);
+  if (PRIVATE.includes(name) && !user) return go("#/signin");
+  try {
+    switch (name) {
+      case "welcome": return welcome();
+      case "signin": case "signup": return auth(name);
+      case "home": return await home(my);
+      case "explore": return await explore(my, a || "all", b || "");
+      case "item": return await item(my, a);
+      case "sell": return await sell(my);
+      case "edit": return await sell(my, a);
+      case "chats": return await chats(my);
+      case "chat": return await chat(my, a);
+      case "checkout": return await checkout(my, a);
+      case "orders": return await orders(my, a);
+      case "order": return await order(my, a);
+      case "profile": return await profilePage(my);
+      case "mine": return await mine(my);
+      case "saved": return await favorites(my);
+      case "blocked": return await blocked(my);
+      case "help": return help();
+      case "about": return about();
+      case "settings": return settings();
+      case "cart": return await cartPage(my);
+      case "forgot": return forgot();
+      case "newpassword": return newPassword();
+      case "terms": case "privacy": return legal(name);
+      case "seller": return await sellerPage(my, a);
+      case "notifications": return await notifications(my);
+      default: return user ? await home(my) : welcome();
+    }
+  } catch (e) {
+    if (my !== token) return;
+    page(`${bar("Something went wrong")}<div class="empty"><p>${esc(friendly(e))}</p><button class="btn" id="retry">Try again</button></div>`);
+    on("#retry", "click", route);
+  }
+}
+
+window.addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); installEvent = ev; });
+document.addEventListener("click", ev => {
+  const peek = ev.target.closest("[data-peek]");
+  if (peek) { const i = peek.previousElementSibling; i.type = i.type === "password" ? "text" : "password"; peek.textContent = i.type === "password" ? "Show" : "Hide"; }
+  if (ev.target.closest("[data-close]")) dlg.close();
+  if (ev.target.closest("[data-back]")) { if (history.length > 1) history.back(); else go("#/home"); }
+});
+
+(async function start() {
+  if (!window.supabase) {
+    app.innerHTML = `<div class="empty">Could not load. Check your internet and refresh.</div>`;
+    return;
+  }
+  // Read email-link details before Supabase clears them from the address
+  const fromLink = location.hash && !location.hash.startsWith("#/") ? new URLSearchParams(location.hash.slice(1)) : null;
+  recovering = new URLSearchParams(location.search).has("reset") || fromLink?.get("type") === "recovery";
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  try {
+    const { data } = await db.auth.getSession();
+    await setUser(data.session);
+  } catch {}
+  db.auth.onAuthStateChange((event) => {
+    if (event === "SIGNED_OUT" && user) { user = null; profile = null; setTimeout(() => go("#/welcome"), 0); }
+  });
+  if (fromLink || location.search) history.replaceState(null, "", location.pathname + (fromLink ? "" : location.hash));
+  if (recovering && user) history.replaceState(null, "", location.pathname + "#/newpassword");
+  try {
+    const r = await fetch(SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: SUPABASE_KEY }, signal: AbortSignal.timeout(3000) });
+    googleOn = !!(await r.json()).external?.google;
+  } catch {}
+  window.addEventListener("hashchange", route);
+  route();
+  if (fromLink?.get("error") || (recovering && !user)) toast("That email link has expired or was already used. Request a new one.");
+})();
+</script>
+</body>
+</html>
