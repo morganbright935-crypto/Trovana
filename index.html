@@ -137,6 +137,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.ring,.sat span{animation:none}}
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
+nav a[href="#/chats"],header a[href="#/chats"]{position:relative}
 </style>
 </head>
 <body>
@@ -166,7 +167,7 @@ const SIZES = {
 const SUPPORT_EMAIL = "";
 const LIST_COLS = "*, seller:profiles!listings_seller_id_fkey(id,full_name,state,is_verified,avatar_url)";
 
-let googleOn = false, filters = { size: "", condition: "", max: "", state: "" }, db, user = null, profile = null, channel = null, noteChannel = null, token = 0, unread = 0, sortBy = "new", installEvent = null, recovering = false;
+let googleOn = false, filters = { size: "", condition: "", max: "", state: "" }, db, user = null, profile = null, channel = null, noteChannel = null, token = 0, unread = 0, unreadLinks = [], sortBy = "new", installEvent = null, recovering = false;
 
 /* ---------- helpers ---------- */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -450,14 +451,20 @@ function legal(kind) {
 }
 
 function paintBell() {
+  const chatsUnread = unreadLinks.filter(x => x.startsWith("#/chat/")).length;
+  document.querySelectorAll('a[href="#/chats"]').forEach(a => {
+    a.querySelector(".count")?.remove();
+    if (chatsUnread) a.insertAdjacentHTML("beforeend", `<span class="count">${chatsUnread}</span>`);
+  });
   document.querySelectorAll(".bell").forEach(b => {
     b.querySelector(".count")?.remove();
     if (unread) b.insertAdjacentHTML("beforeend", `<span class="count">${unread > 9 ? "9+" : unread}</span>`);
   });
 }
 async function countUnread() {
-  if (!user) { unread = 0; return; }
-  const rows = await soft(db.from("notifications").select("id").eq("user_id", user.id).eq("is_read", false));
+  if (!user) { unread = 0; unreadLinks = []; return; }
+  const rows = await soft(db.from("notifications").select("link").eq("user_id", user.id).eq("is_read", false));
+  unreadLinks = (rows || []).map(r => r.link);
   unread = rows ? rows.length : 0;
   paintBell();
 }
@@ -773,10 +780,19 @@ const otherIn = c => c.buyer_id === user.id ? c.seller : c.buyer;
 
 async function chats(my) {
   const list = await q(db.from("conversations").select(CONVO_COLS).order("created_at", { ascending: false }));
+  const msgs = list.length ? (await soft(db.from("messages").select("conversation_id,body,created_at").in("conversation_id", list.map(c => c.id)).order("created_at", { ascending: false }).limit(500))) || [] : [];
+  await countUnread();
   if (my !== token) return;
-  page(`${bar("Chats", "", false)}<div class="pad">${list.length ? list.map(c => `<a class="box item" href="#/chat/${c.id}">${thumb(c.listing)}
-    <div><b>${esc(otherIn(c)?.full_name)}</b><p class="muted">${esc(c.listing?.title)} · ${naira(c.listing?.price)}</p></div></a>`).join("")
-    : empty("No chats yet. Open an item and tap Chat seller.", "#/explore", "Browse items")}</div>`, "chat");
+  const last = {};
+  msgs.forEach(m => { last[m.conversation_id] ||= m; });
+  const time = c => new Date(last[c.id]?.created_at || c.created_at).getTime();
+  list.sort((x, y) => time(y) - time(x));
+  page(`${bar("Chats", "", false)}<div class="pad">${list.length ? list.map(c => {
+    const fresh = unreadLinks.includes("#/chat/" + c.id);
+    return `<a class="box item ${fresh ? "unread" : ""}" href="#/chat/${c.id}">${thumb(c.listing)}
+    <div><b>${esc(otherIn(c)?.full_name)}</b>${fresh ? ' <span class="tick">● New</span>' : ""}<p class="muted">${esc(c.listing?.title || "Item removed")}</p>
+    <p>${last[c.id] ? esc(last[c.id].body) : '<span class="muted">No messages yet</span>'}</p>${last[c.id] ? `<p class="muted">${when(last[c.id].created_at)}</p>` : ""}</div></a>`;
+  }).join("") : empty("No chats yet. Open an item and tap Chat seller.", "#/explore", "Browse items")}</div>`, "chat");
 }
 
 async function chat(my, id) {
@@ -949,13 +965,14 @@ async function profilePage(my) {
     count(db.from("orders").select("*", head).eq("buyer_id", user.id).eq("status", "completed")),
     count(db.from("orders").select("*", head).eq("seller_id", user.id).eq("status", "completed"))
   ]);
+  const isAdmin = await soft(db.rpc("is_admin"));
   if (my !== token) return;
   const name = profile?.full_name || "New user";
   page(`${bar("Profile", "", false)}<div class="pad" style="text-align:center">
     ${face(profile, "margin:auto;width:84px;height:84px;font-size:34px")}
     <h3>${esc(name)}${badge(profile)}</h3><p class="muted">${esc(profile?.state)}</p>
     <div class="stats"><div><b>${listings}</b>Listings</div><div><b>${bought}</b>Bought</div><div><b>${sold}</b>Sold</div></div>
-    <div class="menu"><a href="#/notifications">Notifications <span>›</span></a><a href="#/seller/${user.id}">My public page <span>›</span></a><a href="#/mine">My listings <span>›</span></a><a href="#/orders/purchases">My purchases <span>›</span></a>
+    <div class="menu">${isAdmin === true ? `<a href="#/admin"><b>Admin dashboard</b> <span>›</span></a>` : ""}<a href="#/notifications">Notifications <span>›</span></a><a href="#/seller/${user.id}">My public page <span>›</span></a><a href="#/mine">My listings <span>›</span></a><a href="#/orders/purchases">My purchases <span>›</span></a>
     <a href="#/orders/sales">My sales <span>›</span></a><a href="#/saved">Favorites <span>›</span></a>
     <button id="edit">Edit profile <span>›</span></button><a href="#/cart">My cart <span>›</span></a><a href="#/settings">Settings <span>›</span></a><a href="#/help">Help & support <span>›</span></a>
     <button id="install">Add to Home screen <span>›</span></button><button id="out">Sign out <span>›</span></button></div></div>`, "user");
@@ -1036,8 +1053,41 @@ function settings() {
   });
 }
 
+/* ---------- admin (the database checks every action) ---------- */
+let adminSearch = "";
+async function admin(my) {
+  const d = await q(db.rpc("admin_data", { p_search: adminSearch }));
+  if (my !== token) return;
+  const btn = (label, call, args, cls = "alt") => `<button class="btn ${cls} small" data-call="${call}" data-args="${esc(JSON.stringify(args))}">${label}</button>`;
+  const userBtns = (id, banned) => banned ? btn("Unban", "admin_set_user", { p_user: id, p_action: "unban" })
+    : btn("Ban user", "admin_set_user", { p_user: id, p_action: "ban" }, "danger");
+  const itemBtn = (id, status) => status === "removed" ? btn("Restore item", "admin_set_listing", { p_id: id, p_remove: false })
+    : btn("Remove item", "admin_set_listing", { p_id: id, p_remove: true }, "danger");
+  const actions = html => `<div class="row" style="flex-wrap:wrap;margin-top:8px">${html}</div>`;
+  page(`${bar("Admin")}<div class="pad">
+    <div class="stats"><div><b>${d.stats.users}</b>Users</div><div><b>${d.stats.items}</b>For sale</div><div><b>${d.stats.sales}</b>Sales</div></div>
+    <h3>Reports (${d.reports.length})</h3>${d.reports.map(r => `<div class="box"><b>${esc(r.reason)}</b>: ${esc(r.reported)}<p>${esc(r.details)}</p><p class="muted">From ${esc(r.reporter)}</p>
+      ${r.title ? `<a href="#/item/${r.listing_id}">${esc(r.title)}</a>` : ""}
+      ${actions((r.title ? itemBtn(r.listing_id, r.status) : "") + userBtns(r.user_id, r.banned) + btn("Done", "admin_done", { p_kind: "report", p_id: r.id }))}</div>`).join("") || `<p class="muted">Nothing to review.</p>`}
+    <h3>Support messages (${d.support.length})</h3>${d.support.map(m => `<div class="box"><b>${esc(m.name)}</b><p>${esc(m.message)}</p>${actions(btn("Done", "admin_done", { p_kind: "support", p_id: m.id }))}</div>`).join("") || `<p class="muted">No messages.</p>`}
+    <h3>Users</h3><form class="search" id="us"><input id="uq" type="search" value="${esc(adminSearch)}" placeholder="Search by name" aria-label="Search users"><button aria-label="Search">${icon("search")}</button></form>
+    ${d.users.map(u => `<div class="box"><a href="#/seller/${u.id}">${esc(u.name)}</a>${u.verified ? ' <span class="tick">✔</span>' : ""} <span class="muted">${esc(u.state)}</span>
+      ${actions(btn(u.verified ? "Remove tick" : "Give blue tick", "admin_set_user", { p_user: u.id, p_action: u.verified ? "unverify" : "verify" }) + userBtns(u.id, u.banned))}</div>`).join("")}
+    <h3>Newest items</h3>${d.items.map(i => `<div class="box"><a href="#/item/${i.id}">${esc(i.title)}</a> <span class="muted">${esc(i.status)}</span>${actions(itemBtn(i.id, i.status))}</div>`).join("")}</div>`);
+  on("#us", "submit", ev => { ev.preventDefault(); adminSearch = document.getElementById("uq").value.trim(); route(); });
+  app.querySelectorAll("[data-call]").forEach(b => b.addEventListener("click", () => {
+    const run = button => busy(button, async () => {
+      await q(db.rpc(b.dataset.call, JSON.parse(b.dataset.args)));
+      dlg.close(); toast("Done."); route();
+    });
+    if (!b.classList.contains("danger")) return run(b);
+    sheet(`<h3>${esc(b.textContent)}?</h3><button class="btn danger" id="yes">Yes</button>`);
+    on("#yes", "click", ev => run(ev.target));
+  }));
+}
+
 /* ---------- router ---------- */
-const PRIVATE = ["complete","cart","settings","notifications","sell","edit","chats","chat","checkout","orders","order","profile","mine","saved","blocked"];
+const PRIVATE = ["admin","complete","cart","settings","notifications","sell","edit","chats","chat","checkout","orders","order","profile","mine","saved","blocked"];
 
 async function route() {
   const my = ++token;
@@ -1069,6 +1119,7 @@ async function route() {
       case "saved": return await favorites(my);
       case "blocked": return await blocked(my);
       case "help": return help();
+      case "admin": return await admin(my);
       case "complete": return await details(my);
       case "about": return about();
       case "settings": return settings();
